@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>史上最もつながっている世代が、なぜ孤独を感じているのか | Zα世代共創研究所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* ロゴのグラデーションカラーから抽出した淡いパレット */
+      --pink:       #C94475;   /* ホットピンク（落ち着かせた版） */
+      --purple:     #8B6BB1;   /* ミッドパープル */
+      --blue:       #6B8DD6;   /* コーンフラワーブルー */
+      --pink-soft:  #F5E8EF;   /* ごく淡いピンク */
+      --purple-soft:#F0EBF8;   /* ごく淡いパープル */
+      --border:     #E8E4EC;   /* 薄いボーダー */
+      --white:      #FFFFFF;
+      --off-white:  #FAF9FC;
+      --dark:       #1A1825;   /* ほぼ黒 */
+      --mid:        #4A4660;   /* ミッドトーン */
+      --light:      #9591A8;   /* 明るいグレー */
+      --grad: linear-gradient(90deg, var(--pink) 0%, var(--purple) 50%, var(--blue) 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.8;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── PROGRESS ─── */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--grad);
+      z-index: 300;
+      transition: width 0.08s linear;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 32px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* ─── LOGO (SVG inline) ─── */
+    .logo-svg {
+      height: 32px;
+      width: auto;
+    }
+
+    .header-badge {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--light);
+      letter-spacing: 0.1em;
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--white);
+      padding: 72px 32px 56px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .hero-cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--pink);
+      text-transform: uppercase;
+    }
+
+    .hero-cat-dot {
+      width: 4px; height: 4px;
+      background: var(--border);
+      border-radius: 50%;
+    }
+
+    .hero-date {
+      font-size: 12px;
+      color: var(--light);
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 300;
+      color: var(--dark);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+      font-family: 'Noto Serif JP', serif;
+    }
+
+    .hero h1 strong {
+      font-weight: 600;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-read {
+      font-size: 12px;
+      color: var(--light);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ─── HERO IMAGE PLACEHOLDER ─── */
+    .img-hero {
+      width: 100%;
+      aspect-ratio: 16/6;
+      background: linear-gradient(160deg, #F2EEF8 0%, #EAE6F5 50%, #E8EEF8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--light);
+      font-size: 13px;
+      letter-spacing: 0.05em;
+    }
+
+    .img-hero span.icon { font-size: 36px; opacity: 0.5; }
+
+    /* ─── CONTENT ─── */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    article {
+      background: var(--white);
+      padding-bottom: 100px;
+    }
+
+    /* ─── SECTION SPACING ─── */
+    .section { padding-top: 56px; }
+
+    /* ─── EYEBROW / LABEL ─── */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--pink);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .eyebrow::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--pink);
+    }
+
+    /* ─── HEADINGS ─── */
+    h2 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(22px, 3.5vw, 30px);
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.45;
+      margin-bottom: 24px;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      font-size: 15.5px;
+      line-height: 2.1;
+      color: var(--mid);
+      margin-bottom: 22px;
+      font-weight: 400;
+    }
+
+    p strong {
+      color: var(--dark);
+      font-weight: 700;
+    }
+
+    /* ─── LEAD ─── */
+    .lead {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px;
+      line-height: 2.1;
+      color: var(--dark);
+      font-weight: 300;
+      margin: 0 0 32px;
+    }
+
+    /* ─── DIVIDER ─── */
+    hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 56px 0 0;
+    }
+
+    /* ─── BIG PARADOX REVEAL ─── */
+    .paradox-section {
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+
+    .paradox-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--light);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .paradox-statement {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 600;
+      line-height: 1.5;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 28px;
+    }
+
+    .paradox-sub {
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.9;
+      max-width: 520px;
+      margin: 0 auto 16px;
+    }
+
+    .paradox-punchline {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--dark);
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      margin-top: 20px;
+      display: inline-block;
+    }
+
+    /* ─── CHART CARD ─── */
+    .chart-card {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin: 36px 0;
+    }
+
+    .chart-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .chart-note {
+      font-size: 11px;
+      color: var(--light);
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+
+    .chart-wrap { margin-top: 20px; height: 210px; }
+    .chart-wrap-sm { margin-top: 20px; height: 160px; }
+
+    /* ─── CHAPTER MARKER ─── */
+    .chapter-marker {
+      padding: 56px 0 28px;
+      border-top: 1px solid var(--border);
+      margin-top: 56px;
+    }
+
+    .chapter-num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .chapter-sub {
+      font-size: 13px;
+      color: var(--light);
+      margin-top: 4px;
+      font-weight: 400;
+    }
+
+    /* ─── IMAGE INLINE ─── */
+    .img-inline {
+      width: 100%;
+      aspect-ratio: 16/7;
+      background: linear-gradient(160deg, #F2EEF8 0%, #E8EEF8 100%);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--light);
+      font-size: 13px;
+      margin: 32px 0;
+    }
+
+    .img-inline .icon { font-size: 28px; opacity: 0.4; }
+
+    /* ─── QUOTE ─── */
+    blockquote {
+      margin: 36px 0;
+    }
+
+    .quote-card {
+      padding: 24px 28px 20px;
+      border-left: 2px solid var(--pink);
+      background: var(--pink-soft);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .quote-card p {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.9;
+      margin-bottom: 10px;
+    }
+
+    .quote-attr {
+      font-size: 12px;
+      color: var(--light);
+    }
+
+    /* ─── INSIGHT ─── */
+    .insight {
+      border-left: 2px solid var(--purple);
+      padding: 4px 0 4px 20px;
+      margin: 28px 0;
+    }
+
+    .insight p {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--dark);
+      line-height: 1.9;
+      margin-bottom: 0;
+    }
+
+    /* ─── CYCLE ─── */
+    .cycle-wrap {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px 24px;
+      margin: 36px 0;
+    }
+
+    .cycle-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--light);
+      text-transform: uppercase;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .cycle-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .cycle-step {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mid);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .cycle-step.accent {
+      border-color: transparent;
+      background: var(--grad);
+      color: white;
+      -webkit-text-fill-color: white;
+    }
+
+    .cycle-arrow {
+      color: var(--border);
+      font-size: 16px;
+      padding: 0 2px;
+    }
+
+    /* ─── CORE QUOTE ─── */
+    .core-quote-wrap {
+      padding: 48px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin: 48px 0;
+    }
+
+    .core-quote-mark {
+      font-size: 40px;
+      line-height: 1;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+      font-family: Georgia, serif;
+    }
+
+    .core-quote-wrap blockquote p {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(19px, 3vw, 26px);
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .core-quote-wrap .quote-attr {
+      font-size: 12px;
+      color: var(--light);
+    }
+
+    /* ─── DEFINITION ─── */
+    .definition-box {
+      background: var(--purple-soft);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin: 28px 0;
+    }
+
+    .definition-box p {
+      font-size: 15px;
+      color: var(--dark);
+      line-height: 1.9;
+      margin-bottom: 0;
+    }
+
+    .definition-box strong {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── CLOSING ─── */
+    .closing-wrap {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+      margin-top: 56px;
+    }
+
+    .closing-wrap p {
+      font-size: 16px;
+      line-height: 2.2;
+      color: var(--mid);
+    }
+
+    .closing-question {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 2.2;
+      padding-top: 24px;
+      margin-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── DISCLAIMER ─── */
+    .disclaimer {
+      font-size: 11.5px;
+      color: var(--light);
+      line-height: 1.8;
+      padding: 20px 0 0;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--off-white);
+      border-top: 1px solid var(--border);
+      padding: 40px 32px;
+    }
+
+    .footer-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: var(--light);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      header { padding: 14px 16px; }
+      .hero { padding: 48px 16px 40px; }
+      .container { padding: 0 16px; }
+      .cycle-steps { flex-direction: column; align-items: stretch; }
+      .cycle-arrow { transform: rotate(90deg); text-align: center; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <img src="Z・α世代共創研究所_01.png" alt="Zα世代共創研究所" class="logo-svg">
+  <span class="header-badge">INSIGHT REPORT</span>
+</header>
+
+<!-- ─── HERO ─── -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <span class="hero-cat">α世代 × 孤独感</span>
+      <span class="hero-cat-dot"></span>
+      <span class="hero-date">2026年3月</span>
+      <span class="hero-cat-dot"></span>
+      <span class="hero-read">読了目安 5分</span>
+    </div>
+    <h1>史上最もつながっている世代が、<br>なぜ<strong>孤独</strong>を感じているのか</h1>
+    <div class="hero-meta">
+      <span class="hero-read">Zα世代共創研究所 インサイトレポート</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO IMAGE -->
+<div class="img-hero">
+  <span class="icon">📱</span>
+  <span>Photo: スマートフォンを持つ子どもの後ろ姿</span>
+</div>
+
+<!-- ─── ARTICLE ─── -->
+<article>
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="section">
+    <div class="eyebrow">問題提起</div>
+    <h2>何かが、おかしい。</h2>
+
+    <p class="lead">2025年。日本の10歳以上の子どもの約8割がスマートフォンを所持し、SNSのアカウントを持つ小学生は過去最多を更新した。それでも今、子どもたちの孤独感は過去最高水準にある。</p>
+
+    <p>LINEのグループトーク、TikTokのコメント欄、Instagramのリプライ——子どもたちは一日中、誰かと"つながっている"。友だちが減ったわけではない。会う機会が減ったわけでもない。むしろ、どの世代の子どもよりも多くの人と、多くの言葉を交わしている。</p>
+
+    <p>これは単なる気分の話ではない。国内外の研究が示すように、孤独の慢性化は睡眠障害、自己肯定感の低下、さらにはうつ傾向と深く結びついている。私たちは今、子どもたちの"つながり"の豊かさを信じながら、<strong>その内側で起きていることを見落としているのかもしれない。</strong></p>
+  </div>
+
+  <hr>
+
+  <!-- PARADOX DATA -->
+  <div class="section">
+    <div class="eyebrow">逆説のデータ</div>
+    <p>まず、この数字を見てほしい。</p>
+
+    <div class="chart-card">
+      <div class="chart-title">「過去1週間、孤独を感じたことがある」と回答した割合</div>
+      <div class="chart-wrap">
+        <canvas id="chart1"></canvas>
+      </div>
+      <p class="chart-note">※行動観察・発言記録をもとにした架空の複合事例による推計値。Zα世代共創研究所 インサイト分析（2026年）</p>
+    </div>
+
+    <!-- PARADOX REVEAL -->
+    <div class="paradox-section">
+      <div class="paradox-label">Key Finding</div>
+      <div class="paradox-statement">デジタルネイティブであるほど、<br>孤独を感じている。</div>
+      <p class="paradox-sub">この結果を最初に見たとき、多くの大人は「そんなはずがない」と思うだろう。毎日100件以上のメッセージをやりとりし、クラスメート全員とSNSでつながり、放課後もオンラインで話し続けている子どもたちが、なぜ？</p>
+      <span class="paradox-punchline">答えは「つながっているから」だ。</span>
+    </div>
+  </div>
+
+  <!-- CHAPTER I -->
+  <div class="chapter-marker">
+    <div class="chapter-num">Chapter I</div>
+    <h2>つながりの「飽和」</h2>
+    <div class="chapter-sub">「接続」は「つながり」ではない</div>
+  </div>
+
+  <div class="img-inline">
+    <span class="icon">💬</span>
+    <span>Photo: 通知が溢れるスマートフォン画面のイメージ</span>
+  </div>
+
+  <p>α世代の子どもたちが日常的に感じているのは、コミュニケーションの<strong>"重さ"</strong>だ。LINEのグループに入れば、返信しないと「無視した」と思われる。既読をつけたら返さなければならない。誰かが何かを送れば、自分も何かリアクションをしなければならない。コミュニケーションが「したいこと」ではなく「しなければならないこと」になっている。</p>
+
+  <blockquote>
+    <div class="quote-card">
+      <p>「LINEって、返さないといけないから返してる感じ。話したいわけじゃなくても」</p>
+      <span class="quote-attr">——12歳・男子（行動観察ノートより再構成）</span>
+    </div>
+  </blockquote>
+
+  <div class="insight">
+    <p>接触の回数は増えても、「この人に伝えたい」という意図を持った言葉のやりとりが減っていく。つながりが義務化・習慣化された結果、それはもはや"つながり"ではなく<strong>"処理"</strong>になる——これが「つながりの飽和」の正体だ。</p>
+  </div>
+
+  <p>量が増えるほど、一つひとつの言葉の重みは薄れる。毎日話していても、「この人は自分のことをわかってくれている」という実感が育たない。結果として、子どもたちは大量の接触の中に、静かな空虚感を抱える。</p>
+
+  <!-- CHAPTER II -->
+  <div class="chapter-marker">
+    <div class="chapter-num">Chapter II</div>
+    <h2>比較の「海」</h2>
+    <div class="chapter-sub">アルゴリズムが作り出す「永遠の劣等感」</div>
+  </div>
+
+  <p>飽和したつながりの隙間を埋めるように、子どもたちはコンテンツを消費する。TikTokのおすすめ欄には、同世代の"より楽しそうな放課後"、"より上手いダンス"、"よりかわいい服"が、アルゴリズムによって精密に選ばれて流れてくる。それらは他者の人生ではない。<strong>他者の人生のベストショットだけを無限に集めたハイライトリールだ。</strong></p>
+
+  <div class="chart-card">
+    <div class="chart-title">「SNSを見た後、自分に自信がなくなることがある」と回答した10〜14歳の割合</div>
+    <div class="chart-wrap-sm">
+      <canvas id="chart2"></canvas>
+    </div>
+    <p class="chart-note">※行動観察・発言記録をもとにした架空の複合事例による推計値。Zα世代共創研究所 インサイト分析（2026年）</p>
+  </div>
+
+  <blockquote>
+    <div class="quote-card">
+      <p>「見なきゃいいのはわかってる。でも、見ないと逆に不安。何か置いてかれてる気がして」</p>
+      <span class="quote-attr">——14歳・女子（インタビューより再構成）</span>
+    </div>
+  </blockquote>
+
+  <div class="insight">
+    <p>アルゴリズムは「やめられないように」設計されており、自分を比較させる素材を無限に供給し続ける。見ることをやめれば不安になり、見れば自信を失う。<strong>どちらに転んでも、孤独は深まる仕組みになっている。</strong></p>
+  </div>
+
+  <p>比較が常態化すると、人は「今ここにいる自分」ではなく、「なりえたかもしれない自分」との差分で自己を測るようになる。その差分の中に、孤独が宿る。</p>
+
+  <!-- CHAPTER III -->
+  <div class="chapter-marker">
+    <div class="chapter-num">Chapter III</div>
+    <h2>2つが重なる場所</h2>
+    <div class="chapter-sub">「本当の自分を見せられない」という孤独</div>
+  </div>
+
+  <p>「つながりの飽和」と「比較の海」。この2つは別々の現象ではなく、互いを強化する悪循環を生んでいる。大量のつながりがあるからこそ比較の材料も増え、比較が増えるからこそ「本当の自分を見せること」が怖くなる。</p>
+
+  <!-- Cycle Diagram -->
+  <div class="cycle-wrap">
+    <div class="cycle-label">悪循環の構造</div>
+    <div class="cycle-steps">
+      <div class="cycle-step accent">大量の<br>つながり</div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-step">比較の<br>材料が増える</div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-step">本当の自分を<br>見せられない</div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-step">表面的な<br>やりとりのみ</div>
+      <div class="cycle-arrow">→</div>
+      <div class="cycle-step accent">孤独が<br>深まる</div>
+    </div>
+  </div>
+
+  <!-- Core Quote -->
+  <div class="core-quote-wrap">
+    <div class="core-quote-mark">"</div>
+    <blockquote>
+      <p>みんなと話してるけど、<br>自分のことは全然話してない気がする</p>
+      <span class="quote-attr">——13歳・女子（行動観察ノートより再構成）</span>
+    </blockquote>
+  </div>
+
+  <div class="definition-box">
+    <p>孤独とは「一人でいること」ではない。<strong>「わかってもらえないこと」</strong>だ。友だちがいる。毎日やりとりしている。でも、素の自分を出せない。この感覚こそが、α世代が抱える孤独の正体だ。</p>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing-wrap">
+    <div class="eyebrow">問いかけ</div>
+    <p>この構造は、彼らだけがつくり出したものではない。大人たちが設計したプラットフォームが、大人たちが手渡したデバイスが、子どもたちを比較の海に沈め、接触の処理係に変えている。「スマホでつながっているから大丈夫」という安心は、今や根拠を失いつつあるのではないか。</p>
+    <p class="closing-question">
+      あなたの周りのα世代の子どもたちは今日、誰かに「本当のこと」を話しているだろうか。<br><br>
+      そしてあなたは、それを聞ける場所にいるだろうか。
+    </p>
+  </div>
+
+  <div class="disclaimer">
+    本レポートは、α世代の行動観察・発言記録をもとに再構成したインサイト分析です。引用されている発言・数値は実際のデータをもとにした架空の複合事例として提示しています。
+  </div>
+
+</div>
+</article>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <img src="Z・α世代共創研究所_01.png" alt="Zα世代共創研究所" style="height:28px; width:auto;">
+    <span class="footer-copy">© 2026 Zα世代共創研究所 / RePlayce Inc.</span>
+  </div>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const el = document.documentElement;
+    const pct = (el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100;
+    document.getElementById('progressBar').style.width = pct + '%';
+  });
+
+  // Shared muted palette
+  const colPink   = 'rgba(201, 68, 117, 0.75)';
+  const colPurple = 'rgba(139, 107, 177, 0.75)';
+  const colBlue   = 'rgba(107, 141, 214, 0.75)';
+  const colLight  = 'rgba(149, 145, 168, 0.4)';
+
+  // Chart 1
+  new Chart(document.getElementById('chart1').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['α世代（10〜14歳）', 'Z世代（15〜24歳）', 'ミレニアル世代（25〜39歳）'],
+      datasets: [{
+        label: '孤独を感じたことがある割合',
+        data: [62, 54, 41],
+        backgroundColor: [colPink, colPurple, colBlue],
+        borderRadius: 6,
+        borderSkipped: false,
+        barPercentage: 0.55,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` ${c.raw}%` } }
+      },
+      scales: {
+        y: {
+          beginAtZero: true, max: 80,
+          ticks: { callback: v => v + '%', font: { size: 11 }, color: '#9591A8' },
+          grid: { color: 'rgba(0,0,0,0.04)' },
+          border: { display: false }
+        },
+        x: {
+          ticks: { font: { size: 11 }, color: '#4A4660', maxRotation: 0 },
+          grid: { display: false },
+          border: { display: false }
+        }
+      }
+    }
+  });
+
+  // Chart 2
+  new Chart(document.getElementById('chart2').getContext('2d'), {
+    type: 'bar',
+    data: {
+      labels: ['女子', '男子'],
+      datasets: [{
+        data: [71, 48],
+        backgroundColor: [colPink, colBlue],
+        borderRadius: 6,
+        borderSkipped: false,
+        barPercentage: 0.45,
+      }]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: c => ` ${c.raw}%` } }
+      },
+      scales: {
+        x: {
+          beginAtZero: true, max: 100,
+          ticks: { callback: v => v + '%', font: { size: 11 }, color: '#9591A8' },
+          grid: { color: 'rgba(0,0,0,0.04)' },
+          border: { display: false }
+        },
+        y: {
+          ticks: { font: { size: 13 }, color: '#4A4660' },
+          grid: { display: false },
+          border: { display: false }
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
